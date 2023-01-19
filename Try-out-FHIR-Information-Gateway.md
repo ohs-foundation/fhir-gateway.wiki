@@ -63,7 +63,9 @@ however the example access-checker plugins may not satisfy real-world use cases.
     emulator runs on its own virtual network and sees a different address than
     the host.
 *   _ACCESS_CHECKER_:  The access-checker plugin to use. The Docker image includes
-    the `list` and `patient` example access-checkers.
+    the [`list`](https://github.com/google/fhir-access-proxy/blob/main/plugins/src/main/java/com/google/fhir/proxy/plugin/ListAccessChecker.java)
+    and [`patient`](https://github.com/google/fhir-access-proxy/blob/main/plugins/src/main/java/com/google/fhir/proxy/plugin/PatientAccessChecker.java)
+    example access-checkers.
 
 ## Examine the sample Keycloak configuration
 
@@ -85,7 +87,7 @@ Information Gateway with the sample `list` access checker plugin.
 6.  `patient-list-example` is the ID of a FHIR List resource which lists all the
     Patient resources the user can access. Open
     http://localhost:8099/fhir/List/patient-list-example to see the list
-    containing two Patients: 
+    referencing two Patients: 
 
     ```json
     ...
