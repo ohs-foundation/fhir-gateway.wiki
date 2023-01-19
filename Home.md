@@ -1,4 +1,4 @@
-FHIR Information Gateway is a reverse proxy which controls client access to FHIR
+_FHIR Information Gateway_ is a reverse proxy which controls client access to FHIR
 resources on a server by checking requests for authorization to a FHIR URL or
 search query. In combination with an Identity Provider (IDP) and Authorization
 server (AuthZ), FHIR Information Gateway enables authorization and
