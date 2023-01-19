@@ -4,7 +4,7 @@ running on your local machine. You will also see how This guide requires Linux
 and assumes you have [Docker](https://docs.docker.com/get-docker/) and [Docker
 Compose](https://docs.docker.com/compose/) installed.
 
-IMPORTANT: The setup used in this guide should not be used in a production
+**IMPORTANT**: The setup used in this guide should not be used in a production
 environment. It is designed to get things up and running quickly for
 demonstration or testing purposes only. The FHIR Information Gateway Docker
 image might be used in a production environment if deployed appropriately,
@@ -16,7 +16,9 @@ however the example access-checker plugins may not satisfy real-world use cases.
     GitHub](https://github.com/google/fhir-access-proxy).
 2.  Open a terminal window and `cd` to the directory where you cloned the FHIR
     Access Proxy repo.
-3.  Bring up the sample Keycloak service using `docker-compose`. ```shell
+3.  Bring up the sample Keycloak service using `docker-compose`. 
+
+    ```shell
     docker-compose -f docker/keycloak/config-compose.yaml up
     ```
 
@@ -37,29 +39,30 @@ however the example access-checker plugins may not satisfy real-world use cases.
     checker.
 
     ```shell
-    docker run -e TOKEN_ISSUER=http://localhost:9080/auth/realms/test \
-        -e PROXY_TO=http://localhost:8099/fhir \
-        -e BACKEND_TYPE=HAPI \
-        -e RUN_MODE=PROD \
-        -e ACCESS_CHECKER=list \
-        --network=host
-        us-docker.pkg.dev/fhir-proxy-build/stable/fhir-access-proxy:latest
+    docker run \
+      -e TOKEN_ISSUER=http://localhost:9080/auth/realms/test \
+      -e PROXY_TO=http://localhost:8099/fhir \
+      -e BACKEND_TYPE=HAPI \
+      -e RUN_MODE=PROD \
+      -e ACCESS_CHECKER=list \
+      --network=host
+      us-docker.pkg.dev/fhir-proxy-build/stable/fhir-access-proxy:latest
     ```
 
     Several environment variables are used to configure FHIR Information
     Gateway:
 
-*   TOKEN_ISSUER: The URL of the OpenID Issuer. For Keycloak this is typically
+*   _TOKEN_ISSUER_: The URL of the OpenID Issuer. For Keycloak this is typically
     `http://{keycloak-host}:{keycloak-port}/auth/realms/{realm-name}`.
-*   PROXY_TO: The [Service Base URL](https://build.fhir.org/http.html#root) of
+*   _PROXY_TO_: The [Service Base URL](https://build.fhir.org/http.html#root) of
     the FHIR server that FHIR Access Proxy communicates with.
-*   BACKEND_TYPE: One of `HAPI` for a HAPI FHIR Server or `GCP` for a Cloud
+*   _BACKEND_TYPE_: One of `HAPI` for a HAPI FHIR Server or `GCP` for a Cloud
     Healthcare API FHIR store.
-*   RUN_MODE: One of `PROD` or `DEV`. DEV removes validation of the issuer URL,
+*   _RUN_MODE_: One of `PROD` or `DEV`. DEV removes validation of the issuer URL,
     which is useful when using the docker image with an Android emulator as the
     emulator runs on its own virtual network and sees a different address than
     the host.
-*   ACCESS_CHECKER:  The access-checker plugin to use. The Docker image includes
+*   _ACCESS_CHECKER_:  The access-checker plugin to use. The Docker image includes
     the `list` and `patient` example access-checkers.
 
 ## Examine the sample Keycloak configuration
@@ -82,7 +85,9 @@ Information Gateway with the sample `list` access checker plugin.
 6.  `patient-list-example` is the ID of a FHIR List resource which lists all the
     Patient resources the user can access. Open
     http://localhost:8099/fhir/List/patient-list-example to see the list
-    containing two Patients: ```json
+    containing two Patients: 
+
+    ```json
     ...
     "entry": [ {
       "item": {
@@ -103,7 +108,16 @@ Information Gateway with the sample `list` access checker plugin.
     response.
 
     ```shell
-    ACCESS_TOKEN=$(curl -X POST -d 'client_id=my-fhir-client' -d 'username=testuser'   -d 'password=testpass' -d 'grant_type=password' "http://localhost:9080/auth/realms/test/protocol/openid-connect/token" | jq .access_token | tr -d '"')
+    ACCESS_TOKEN="$( \
+      curl -X POST \
+          -d 'client_id=my-fhir-client' \
+          -d 'username=testuser' \
+          -d 'password=testpass' \
+          -d 'grant_type=password' \
+          "http://localhost:9080/auth/realms/test/protocol/openid-connect/token" \
+        | jq .access_token \
+        | tr -d '"' \
+    )"
     ```
 
     You will need to rerun this command when the access token expires after 5
