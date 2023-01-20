@@ -63,8 +63,8 @@ however the example access-checker plugins may not satisfy real-world use cases.
     emulator runs on its own virtual network and sees a different address than
     the host.
 *   _ACCESS_CHECKER_:  The access-checker plugin to use. The Docker image includes
-    the [`list`](https://github.com/google/fhir-access-proxy/blob/main/plugins/src/main/java/com/google/fhir/proxy/plugin/ListAccessChecker.java)
-    and [`patient`](https://github.com/google/fhir-access-proxy/blob/main/plugins/src/main/java/com/google/fhir/proxy/plugin/PatientAccessChecker.java)
+    the [`list`](https://github.com/google/fhir-access-proxy/blob/main/plugins/src/main/java/com/google/fhir/gateway/plugin/ListAccessChecker.java)
+    and [`patient`](https://github.com/google/fhir-access-proxy/blob/main/plugins/src/main/java/com/google/fhir/gateway/plugin/PatientAccessChecker.java)
     example access-checkers.
 
 ## Examine the sample Keycloak configuration
@@ -126,7 +126,7 @@ Information Gateway with the sample `list` access checker plugin.
     minutes. In a real application, implement your Identity Provider's
     authentication flow.
 
-2.  Send a request to FHIR Access Proxy using the access token.
+2.  Send a request to FHIR Information Gateway using the access token.
 
     ```shell
     curl -X GET -H "Authorization: Bearer ${ACCESS_TOKEN}" \
