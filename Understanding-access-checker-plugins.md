@@ -32,7 +32,10 @@ public class MyAccessChecker implements AccessChecker {
 
   // We're not using any of the parameters here, but real access checkers would likely use some/all.
   private MyAccessChecker(
-      HttpFhirClient httpFhirClient, String claim, FhirContext fhirContext, PatientFinder patientFinder) {
+      HttpFhirClient httpFhirClient,
+      String claim,
+      FhirContext fhirContext,
+      PatientFinder patientFinder) {
     this.fhirContext = fhirContext;
     this.claim = claim;
     this.httpFhirClient = httpFhirClient;
