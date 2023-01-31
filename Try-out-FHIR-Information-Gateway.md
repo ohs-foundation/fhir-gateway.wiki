@@ -12,8 +12,8 @@ however the example access-checker plugins may not satisfy real-world use cases.
 
 ## Start the Docker images
 
-1.  Clone the [FHIR Access Proxy repo from
-    GitHub](https://github.com/google/fhir-access-proxy).
+1.  Clone the [FHIR Information Gateway repo from
+    GitHub](https://github.com/google/fhir-gateway).
 2.  Open a terminal window and `cd` to the directory where you cloned the FHIR
     Access Proxy repo.
 3.  Bring up the sample Keycloak service using `docker-compose`. 
@@ -63,8 +63,8 @@ however the example access-checker plugins may not satisfy real-world use cases.
     emulator runs on its own virtual network and sees a different address than
     the host.
 *   _ACCESS_CHECKER_:  The access-checker plugin to use. The Docker image includes
-    the [`list`](https://github.com/google/fhir-access-proxy/blob/main/plugins/src/main/java/com/google/fhir/gateway/plugin/ListAccessChecker.java)
-    and [`patient`](https://github.com/google/fhir-access-proxy/blob/main/plugins/src/main/java/com/google/fhir/gateway/plugin/PatientAccessChecker.java)
+    the [`list`](https://github.com/google/fhir-gateway/blob/main/plugins/src/main/java/com/google/fhir/gateway/plugin/ListAccessChecker.java)
+    and [`patient`](https://github.com/google/fhir-gateway/blob/main/plugins/src/main/java/com/google/fhir/gateway/plugin/PatientAccessChecker.java)
     example access-checkers.
 
 ## Examine the sample Keycloak configuration
