@@ -16,9 +16,9 @@ Checker Plugin_](https://github.com/google/fhir-access-proxy/tree/main/plugins)
 to define the logic FHIR Information Gateway uses to make decisions for access
 requests. Most users should not need to modify the server code itself.
 
-To get started, [try out FHIR Information Gateway](https://github.com/google/fhir-access-proxy/wiki/Try-out-FHIR-Information-Gateway)
+To get started, [try out FHIR Information Gateway](https://github.com/google/fhir-gateway/wiki/Try-out-FHIR-Information-Gateway)
 using Docker.
 
 For more information, check out:
-* [The README](https://github.com/google/fhir-access-proxy/blob/main/README.md)
+* [The README](https://github.com/google/fhir-gateway/blob/main/README.md)
 * The Wiki navigation bar for additional guides
