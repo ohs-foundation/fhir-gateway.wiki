@@ -131,7 +131,7 @@ Information Gateway with the sample `list` access checker plugin.
     ```shell
     curl -X GET -H "Authorization: Bearer ${ACCESS_TOKEN}" \
     -H "Content-Type: application/json; charset=utf-8" \
-    'http://localhost:8080/Patient/75270'
+    'http://localhost:8080/fhir/Patient/75270'
     ```
 
     You should get a response containing the Patient resource.
@@ -141,8 +141,8 @@ Information Gateway with the sample `list` access checker plugin.
     ```shell
     curl -X GET -H "Authorization: Bearer ${ACCESS_TOKEN}" \
     -H "Content-Type: application/json; charset=utf-8" \
-    'http://localhost:8080/Patient/3'
+    'http://localhost:8080/fhir/Patient/3'
     ```
 
     You should get a response of `User is not authorized to GET
-    http://localhost:8080/Patient/3`.
+    http://localhost:8080/fhir/Patient/3`.
