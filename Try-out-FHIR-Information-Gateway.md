@@ -45,7 +45,7 @@ however the example access-checker plugins may not satisfy real-world use cases.
       -e BACKEND_TYPE=HAPI \
       -e RUN_MODE=PROD \
       -e ACCESS_CHECKER=list \
-      --network=host
+      --network=host \
       us-docker.pkg.dev/fhir-proxy-build/stable/fhir-access-proxy:latest
     ```
 
